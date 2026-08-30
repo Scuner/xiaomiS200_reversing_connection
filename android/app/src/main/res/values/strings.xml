@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scale Bridge</string>
+    <string name="btn_permissions">Health Connect permissions</string>
+    <string name="btn_start">Start receiver</string>
+    <string name="btn_stop">Stop</string>
+</resources>

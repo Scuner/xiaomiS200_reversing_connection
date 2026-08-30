@@ -1,0 +1,50 @@
+#pragma once
+/*
+ * Configuration for the Xiaomi Smart Scale S200 -> phone bridge.
+ * Everything you need to change lives here.
+ */
+
+// ─────────── scale ───────────
+// Scale MAC and the Mi BLE login token from the Xiaomi cloud.
+// Get the token with Xiaomi-cloud-tokens-extractor (the TOKEN field).
+// It CHANGES every time the scale is re-paired.
+#define SCALE_MAC     "xx:xx:xx:xx:xx:xx"
+#define MI_TOKEN_HEX  "000000000000000000000000"
+
+// ─────────── delivery modes ───────────
+// Several may be enabled at once.
+#define DELIVER_SERIAL   1   // print to console (debugging, USB power)
+#define DELIVER_WIFI     0   // HTTP POST to phone/server — the main mode
+#define DELIVER_BLE      0   // impersonate a standard BLE scale for Samsung Health
+
+// ─────────── Wi-Fi ───────────
+#define WIFI_SSID     "YOUR_WIFI"
+#define WIFI_PASS     "YOUR_PASSWORD"
+// Where to send the weight. The phone app listens on this port on the LAN.
+#define POST_URL      "http://192.168.1.50:8080/weight"
+#define WIFI_TIMEOUT_MS   30000
+// Wi-Fi self-test on boot: lists visible networks and tries to connect
+#define WIFI_SELFTEST     0
+#define POST_RETRIES      3
+
+// ─────────── power ───────────
+// Power-hold GPIO: the ESP32 keeps itself powered while it works.
+// -1 means there is no latch (board runs from USB and never powers down).
+#define POWER_LATCH_PIN   -1
+// Enter deep sleep instead of cutting power (when there is no latch board).
+#define DEEP_SLEEP_AFTER  0
+#define DEEP_SLEEP_SEC    900
+
+// Piezo buzzer for delivery feedback. -1 means none.
+#define BUZZER_PIN        -1
+
+// ─────────── timing ───────────
+// Silence before the first attempt. Used to test whether the scale buffers
+// measurements: weigh yourself while the bridge stays quiet and see if the
+// record ever arrives. Keep at 0 for normal operation.
+#define STARTUP_DELAY_MS  0
+
+#define SCALE_CONNECT_TIMEOUT_S   15
+#define LOGIN_TIMEOUT_MS          15000
+#define IDLE_TIMEOUT_MS           90000   // silence after login -> wrap up
+#define AFTER_DELIVERY_WAIT_MS    20000   // wait for the scale to drop before sleeping

@@ -1,0 +1,29 @@
+# ── личные данные, НИКОГДА не коммитить ──
+# токен входа и MAC весов
+firmware/src/config.h
+tools/token.bin
+tools/bindkey.bin
+tools/token_probe.bin
+# отчёты с телефона и снятые журналы Bluetooth: содержат личные данные
+captures/
+*.log
+btsnoop*
+bugreport*
+dumpsys*
+
+# ── сборка ──
+firmware/.pio/
+.vscode/
+__pycache__/
+*.pyc
+
+# ── чужие исходники, скачанные для сверки ──
+ref/
+
+# ── инструменты и сборка Android ──
+.tools/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+tools/tools_token_extractor.py
